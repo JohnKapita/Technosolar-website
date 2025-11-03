@@ -1,0 +1,66 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Brands - TechnoSolar Admin{% endblock %}
+{% block header %}Brand Management{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2 style="margin: 0;">Brand Partners</h2>
+    <a href="#" class="btn btn-primary">Add New Brand</a>
+</div>
+
+<div class="table">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Featured</th>
+                <th>Order</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for brand in brands %}
+            <tr>
+                <td>{{ brand[0] }}</td>
+                <td>{{ brand[1] }}</td>
+                <td>{{ brand[3] }}</td>
+                <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    {{ brand[2] }}
+                </td>
+                <td>
+                    {% if brand[5] == 1 %}
+                        <span style="color: #3C8842; font-weight: bold;">Yes</span>
+                    {% else %}
+                        <span style="color: #6c757d;">No</span>
+                    {% endif %}
+                </td>
+                <td>{{ brand[6] }}</td>
+                <td>
+                    <a href="#" class="btn btn-edit" style="padding: 4px 8px; font-size: 12px;">Edit</a>
+                    <a href="#" class="btn btn-danger" style="padding: 4px 8px; font-size: 12px;">Delete</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" style="text-align: center; padding: 20px;">No brands found. <a href="#">Add your first brand</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 30px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <h3>Brand Management Features</h3>
+    <p>Manage your brand partnerships and showcase them on relevant service pages.</p>
+    <ul>
+        <li>Add brand logos and descriptions</li>
+        <li>Categorize brands by service (Solar, EV, Smart Home)</li>
+        <li>Control display order</li>
+        <li>Feature brands on service pages</li>
+    </ul>
+</div>
+{% endblock %}

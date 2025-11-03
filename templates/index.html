@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="{{ url_for('static', filename='images/hero-bg.jpg') }}" alt="TechnoSolar" class="branding-image">
+            <h1>{{ settings.get('hero_title', 'Industrial Experience, Residential Focus') }}</h1>
+            <p>{{ settings.get('hero_subtitle', 'Let us help you feel positive about energy for a change') }}</p>
+            <button class="cta-button">{{ settings.get('cta_text', 'Get Free Quote') }}</button>
+        </div>
+    </section>
+
+    <!-- Short Story Section -->
+    <section class="story-section">
+        <div class="container">
+            <h2 class="section-title">Our Story</h2>
+            {% if home_page and home_page['content'] %}
+                <div class="dynamic-content">
+                    {{ home_page['content']|safe }}
+                </div>
+            {% else %}
+                <p>While many solar installers trace their roots to industries like security cameras, air conditioning, or even printer sales, Technosolar took a different path. Born from Technoserve, an industrial electronic and electrical engineering firm with over 30 years of experience, Technosolar didn't just pivot—it evolved.</p>
+                
+                <p>Backed by seasoned engineers who've tackled complex industrial challenges, Technosolar brings heavyweight expertise to the residential and small commercial solar market. But don't let the engineering pedigree fool you—this isn't a rigid, one-size-fits-all operation. Technosolar is laser-focused on the needs of homeowners and small businesses, blending deep technical know-how with customer-centric solutions.</p>
+                
+                <p>So, when you choose Technosolar, you're not just getting panels and inverters—you're getting the best of both worlds: the precision of an industry leader and the personal touch of a company that understands your rooftop is more than just a project—it's your future.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Areas of Expertise -->
+    <section class="expertise-section">
+        <div class="container">
+            <h2 class="section-title">Areas of Expertise</h2>
+            <div class="expertise-grid">
+                <div class="expertise-card">
+                    <h3>Solar Installation</h3>
+                    <p>Professional residential and commercial solar solutions</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>EV Charging</h3>
+                    <p>Electric vehicle charging station installation</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>Smart Home</h3>
+                    <p>Integrated smart home automation systems</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Reviews -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="reviews-container">
+                <div class="reviews-carousel">
+                    <div class="review-cards">
+                        {% if reviews %}
+                            {% for review in reviews %}
+                            <div class="review-card {% if loop.first %}active{% endif %}">
+                                <div class="review-stars">{{ review.stars }}</div>
+                                <p class="review-text">"{{ review.text }}"</p>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <!-- Fallback reviews -->
+                            <div class="review-card active">
+                                <div class="review-stars">★★★★★</div>
+                                <p class="review-text">"Good team and service app is great, highly recommended"</p>
+                            </div>
+                            <div class="review-card">
+                                <div class="review-stars">★★★★★</div>
+                                <p class="review-text">"An amazing team, super quick, reliable and cost effective. Very happy with everything they have done with our Solar and inverter installation."</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="carousel-controls">
+                        <button class="carousel-btn prev-btn">‹</button>
+                        <div class="carousel-dots">
+                            {% if reviews %}
+                                {% for review in reviews %}
+                                <span class="dot {% if loop.first %}active{% endif %}" data-index="{{ loop.index0 }}"></span>
+                                {% endfor %}
+                            {% else %}
+                                <span class="dot active" data-index="0"></span>
+                                <span class="dot" data-index="1"></span>
+                            {% endif %}
+                        </div>
+                        <button class="carousel-btn next-btn">›</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+<style>
+.dynamic-content {
+    text-align: left;
+    line-height: 1.7;
+}
+
+.dynamic-content p {
+    margin-bottom: 1.5rem;
+}
+</style>

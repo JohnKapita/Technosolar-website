@@ -1,0 +1,70 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Media Library - TechnoSolar Admin{% endblock %}
+{% block header %}Media Library{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2 style="margin: 0;">Media Files</h2>
+    <button onclick="document.getElementById('uploadForm').style.display='block'" class="btn btn-primary">
+        Upload New File
+    </button>
+</div>
+
+<!-- Upload Form -->
+<div id="uploadForm" style="display: none; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px;">
+    <h3>Upload New File</h3>
+    <form method="POST" action="{{ url_for('upload_media') }}" enctype="multipart/form-data" style="display: grid; gap: 15px;">
+        <div class="form-group">
+            <label for="file">Select File:</label>
+            <input type="file" id="file" name="file" class="form-control" accept="image/*" required>
+            <small>Allowed: PNG, JPG, JPEG, GIF, SVG (Max: 5MB)</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="alt_text">Alt Text (for SEO):</label>
+            <input type="text" id="alt_text" name="alt_text" class="form-control" placeholder="Describe the image...">
+        </div>
+        
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary">Upload File</button>
+            <button type="button" onclick="document.getElementById('uploadForm').style.display='none'" class="btn" style="background: #6c757d; color: white;">Cancel</button>
+        </div>
+    </form>
+</div>
+
+<!-- Media Grid -->
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+    {% for item in media %}
+    <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <div style="height: 150px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; padding: 10px;">
+            {% if item['file_type'] and 'image' in item['file_type'] %}
+            <img src="/{{ item['filepath'] }}" alt="{{ item['alt_text'] }}" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+            {% else %}
+            <div style="text-align: center; color: #666;">
+                <div style="font-size: 2rem;">📄</div>
+                <small>{{ item['filename'] }}</small>
+            </div>
+            {% endif %}
+        </div>
+        <div style="padding: 15px;">
+            <div style="font-weight: bold; margin-bottom: 5px; font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                {{ item['filename'] }}
+            </div>
+            <div style="font-size: 0.8rem; color: #666; margin-bottom: 10px;">
+                {{ item['upload_date'][:10] if item['upload_date'] else 'Unknown' }}
+            </div>
+            <div style="display: flex; gap: 5px;">
+                <a href="/{{ item['filepath'] }}" target="_blank" class="btn" style="padding: 4px 8px; font-size: 11px; background: #17a2b8; color: white; text-decoration: none;">View</a>
+                <a href="{{ url_for('delete_media', media_id=item['id']) }}" class="btn" style="padding: 4px 8px; font-size: 11px; background: #dc3545; color: white; text-decoration: none;" onclick="return confirm('Delete this file?')">Delete</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: white; border-radius: 8px;">
+        <h3>No Media Files</h3>
+        <p>Upload your first image or file to get started.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

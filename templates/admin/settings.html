@@ -1,0 +1,78 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Site Settings - TechnoSolar Admin{% endblock %}
+{% block header %}Site Settings{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px;">
+    <form method="POST">
+        <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px;">
+            <h3 style="margin-top: 0; color: #001E45;">Company Information</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label for="site_title">Site Title:</label>
+                    <input type="text" id="site_title" name="site_title" class="form-control" value="{{ settings.get('site_title', 'TechnoSolar') }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="company_phone">Phone Number:</label>
+                    <input type="text" id="company_phone" name="company_phone" class="form-control" value="{{ settings.get('company_phone', '') }}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="company_email">Email Address:</label>
+                <input type="email" id="company_email" name="company_email" class="form-control" value="{{ settings.get('company_email', '') }}">
+            </div>
+
+            <div class="form-group">
+                <label for="company_address">Company Address:</label>
+                <textarea id="company_address" name="company_address" class="form-control" rows="3">{{ settings.get('company_address', '') }}</textarea>
+            </div>
+        </div>
+
+        <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px;">
+            <h3 style="margin-top: 0; color: #001E45;">Homepage Content</h3>
+            
+            <div class="form-group">
+                <label for="hero_title">Hero Title:</label>
+                <input type="text" id="hero_title" name="hero_title" class="form-control" value="{{ settings.get('hero_title', 'Industrial Experience, Residential Focus') }}">
+            </div>
+
+            <div class="form-group">
+                <label for="hero_subtitle">Hero Subtitle:</label>
+                <input type="text" id="hero_subtitle" name="hero_subtitle" class="form-control" value="{{ settings.get('hero_subtitle', 'Let us help you feel positive about energy for a change') }}">
+            </div>
+
+            <div class="form-group">
+                <label for="cta_text">Call-to-Action Button Text:</label>
+                <input type="text" id="cta_text" name="cta_text" class="form-control" value="{{ settings.get('cta_text', 'Get Free Quote') }}">
+            </div>
+        </div>
+
+        <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px;">
+            <h3 style="margin-top: 0; color: #001E45;">Design Settings</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label for="primary_color">Primary Color (Green):</label>
+                    <input type="color" id="primary_color" name="primary_color" class="form-control" value="{{ settings.get('primary_color', '#3C8842') }}" style="height: 40px;">
+                    <small>Current: {{ settings.get('primary_color', '#3C8842') }}</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="secondary_color">Secondary Color (Blue):</label>
+                    <input type="color" id="secondary_color" name="secondary_color" class="form-control" value="{{ settings.get('secondary_color', '#001E45') }}" style="height: 40px;">
+                    <small>Current: {{ settings.get('secondary_color', '#001E45') }}</small>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary">Save All Settings</button>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn" style="background: #6c757d; color: white;">Back to Dashboard</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

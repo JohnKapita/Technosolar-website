@@ -1,0 +1,56 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Edit {{ page['title'] }} - TechnoSolar Admin{% endblock %}
+{% block header %}Edit Page: {{ page['title'] }}{% endblock %}
+
+{% block content %}
+<div style="max-width: 1000px;">
+    <form method="POST">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+            <div class="form-group">
+                <label for="title">Page Title:</label>
+                <input type="text" id="title" name="title" class="form-control" value="{{ page['title'] }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="meta_title">Meta Title (SEO):</label>
+                <input type="text" id="meta_title" name="meta_title" class="form-control" value="{{ page['meta_title'] }}">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="meta_description">Meta Description (SEO):</label>
+            <textarea id="meta_description" name="meta_description" class="form-control" rows="2">{{ page['meta_description'] }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="content">Page Content:</label>
+            <textarea id="content" name="content" class="form-control" rows="15" required>{{ page['content'] }}</textarea>
+            <small style="color: #666;">Use HTML for formatting. For images, use the media library.</small>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button type="submit" class="btn btn-primary">Update Page</button>
+            <a href="{{ url_for('manage_pages') }}" class="btn" style="background: #6c757d; color: white;">Back to Pages</a>
+            <a href="/{{ page['slug'] }}" target="_blank" class="btn" style="background: #17a2b8; color: white;">Preview Page</a>
+        </div>
+    </form>
+</div>
+
+<style>
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+textarea.form-control {
+    min-height: 400px;
+    resize: vertical;
+    font-family: 'Courier New', monospace;
+}
+</style>
+{% endblock %}

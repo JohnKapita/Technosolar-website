@@ -1,0 +1,56 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Dashboard - TechnoSolar Admin{% endblock %}
+{% block header %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_pages }}</div>
+        <div class="stat-label">Website Pages</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_reviews }}</div>
+        <div class="stat-label">Customer Reviews</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_projects }}</div>
+        <div class="stat-label">Portfolio Projects</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_media }}</div>
+        <div class="stat-label">Media Files</div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <div>
+        <h3>Quick Actions</h3>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="{{ url_for('manage_pages') }}" class="btn btn-primary">Edit Website Pages</a>
+            <a href="{{ url_for('manage_media') }}" class="btn btn-primary">Manage Media Library</a>
+            <a href="{{ url_for('admin_settings') }}" class="btn btn-primary">Update Site Settings</a>
+            <a href="{{ url_for('add_review') }}" class="btn btn-primary">Add Customer Review</a>
+            <a href="{{ url_for('manage_reviews') }}" class="btn btn-primary">Manage All Reviews</a>
+        </div>
+    </div>
+    
+    <div>
+        <h3>CMS Features</h3>
+        <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <p><strong>You can now edit everything without touching code:</strong></p>
+            <ul>
+                <li>✅ Edit all page content</li>
+                <li>✅ Update homepage hero text</li>
+                <li>✅ Upload and manage images</li>
+                <li>✅ Change company information</li>
+                <li>✅ Manage customer reviews</li>
+                <li>✅ Update SEO meta tags</li>
+            </ul>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                <strong>Tip:</strong> Use the "Pages" section to edit your website content.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>Smart Home Integration</h1>
+        <p>Seamless Automation Powered by Industrial-Grade Engineering</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <!-- What Sets Us Apart Section -->
+        <div class="differentiating-section">
+            <h2 class="section-title">Our Smart Home Advantage</h2>
+            <div class="story-content">
+                <p>Most smart home installers focus on basic automation, but TechnoSolar brings <strong>industrial-grade engineering precision</strong> to residential automation. Our background in complex industrial systems means we design smart homes that are not just convenient, but truly intelligent and reliable.</p>
+
+                <p>We integrate your solar system, EV charging, and home automation into one cohesive ecosystem. This means your smart home doesn't just respond to commands - it anticipates your needs, optimizes energy usage, and protects your investment with enterprise-level reliability.</p>
+
+                <p>From lighting control to full-home automation, we engineer solutions that work seamlessly together, backed by the same expertise that powers industrial facilities.</p>
+            </div>
+        </div>
+
+        <!-- Brands We Specialize In -->
+        <div class="brands-section">
+            <h2 class="section-title">Smart Home Brands We Trust</h2>
+            <div class="brands-grid">
+                <!-- Brand 1 -->
+                <div class="brand-card">
+                    <div class="brand-logo">
+                        <img src="{{ url_for('static', filename='images/smart-home-brands/sonos-logo.png') }}" alt="Sonos">
+                    </div>
+                    <h3>Sonos</h3>
+                    <p>Premium whole-home audio systems with seamless multi-room synchronization. Perfect for integrated entertainment experiences throughout your home.</p>
+                </div>
+
+                <!-- Brand 2 -->
+                <div class="brand-card">
+                    <div class="brand-logo">
+                        <img src="{{ url_for('static', filename='images/smart-home-brands/ubiquiti-logo.png') }}" alt="Ubiquiti">
+                    </div>
+                    <h3>Ubiquiti</h3>
+                    <p>Enterprise-grade networking equipment for reliable whole-home WiFi coverage. Essential for supporting all your smart devices without interruption.</p>
+                </div>
+
+                <!-- Brand 3 -->
+                <div class="brand-card">
+                    <div class="brand-logo">
+                        <img src="{{ url_for('static', filename='images/smart-home-brands/samsung-logo.png') }}" alt="Samsung SmartThings">
+                    </div>
+                    <h3>Samsung SmartThings</h3>
+                    <p>Comprehensive smart home ecosystem that unifies devices from multiple brands. Perfect for creating a truly connected home experience.</p>
+                </div>
+
+                <!-- Brand 4 -->
+                <div class="brand-card">
+                    <div class="brand-logo">
+                        <img src="{{ url_for('static', filename='images/smart-home-brands/philips-hue-logo.png') }}" alt="Philips Hue">
+                    </div>
+                    <h3>Philips Hue</h3>
+                    <p>Advanced smart lighting systems with customizable colors and scenes. Integrates perfectly with solar for energy-efficient lighting automation.</p>
+                </div>
+
+                <!-- Brand 5 -->
+                <div class="brand-card">
+                    <div class="brand-logo">
+                        <img src="{{ url_for('static', filename='images/smart-home-brands/ring-logo.png') }}" alt="Ring">
+                    </div>
+                    <h3>Ring</h3>
+                    <p>Complete home security systems with smart cameras, doorbells, and alarms. Provides peace of mind with reliable 24/7 monitoring.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

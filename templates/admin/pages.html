@@ -1,0 +1,61 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Manage Pages - TechnoSolar Admin{% endblock %}
+{% block header %}Page Management{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2 style="margin: 0;">Website Pages</h2>
+</div>
+
+<div class="table">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Slug</th>
+                <th>Last Updated</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for page in pages %}
+            <tr>
+                <td>{{ page['id'] }}</td>
+                <td><strong>{{ page['title'] }}</strong></td>
+                <td><code>/{{ page['slug'] }}</code></td>
+                <td>{{ page['created_date'][:10] if page['created_date'] else 'N/A' }}</td>
+                <td>
+                    {% if page['active'] == 1 %}
+                        <span style="color: #3C8842; font-weight: bold;">Active</span>
+                    {% else %}
+                        <span style="color: #dc3545; font-weight: bold;">Inactive</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('edit_page', page_id=page['id']) }}" class="btn btn-edit" style="padding: 4px 8px; font-size: 12px;">Edit Content</a>
+                    <a href="/{{ page['slug'] }}" target="_blank" class="btn btn-primary" style="padding: 4px 8px; font-size: 12px;">View</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 20px;">No pages found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 30px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <h3>Page Management</h3>
+    <p>Edit the content of your website pages. Changes are saved immediately.</p>
+    <ul>
+        <li><strong>Homepage:</strong> Edit hero section, about text, and main content</li>
+        <li><strong>Service Pages:</strong> Update service descriptions and features</li>
+        <li><strong>Portfolio:</strong> Manage project showcases</li>
+        <li><strong>All content is dynamic</strong> and can be updated without touching code</li>
+    </ul>
+</div>
+{% endblock %}
